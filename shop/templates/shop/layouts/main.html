@@ -1,0 +1,144 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        {% block title %}
+        {% endblock title %}</title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">   
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.1/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+        }
+        .feature-icon {
+            font-size: 3rem;
+            color: #667eea;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            transition: transform 0.3s ease;
+        }
+        footer {
+            background-color: #343a40;
+        }
+    </style>
+</head>
+  <!-- Hero Section -->
+    <section id="home" class="hero-section text-center">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-4">Welcome to Your Website</h1>
+                    <p class="lead mb-4">Create amazing experiences with Bootstrap's powerful components and responsive grid system.</p>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                        <button class="btn btn-light btn-lg px-4 me-md-2" type="button">Get Started</button>
+                        <button class="btn btn-outline-light btn-lg px-4" type="button">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<body>
+    {%include 'shop/inc/navbar.html' %}
+    {% block content %}
+    {% endblock content %}
+
+    {% block scripts %}
+    {% endblock scripts %}
+    
+    
+    
+
+    <!-- Features Section -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col">
+                    <h2 class="display-5 fw-bold">Why Choose Us?</h2>
+                    <p class="lead text-muted">Discover the features that make us stand out</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="text-center p-4">
+                        <i class="bi bi-lightning-charge feature-icon"></i>
+                        <h4 class="mt-3">Fast Performance</h4>
+                        <p class="text-muted">Lightning-fast loading times and optimized performance for the best user experience.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="text-center p-4">
+                        <i class="bi bi-shield-check feature-icon"></i>
+                        <h4 class="mt-3">Secure</h4>
+                        <p class="text-muted">Built with security in mind, protecting your data and ensuring peace of mind.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="text-center p-4">
+                        <i class="bi bi-phone feature-icon"></i>
+                        <h4 class="mt-3">Responsive</h4>
+                        <p class="text-muted">Perfectly responsive design that works seamlessly across all devices and screen sizes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-5 bg-light">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col">
+                    <h2 class="display-5 fw-bold">Our Services</h2>
+                    <p class="lead text-muted">What we can do for you</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 shadow-sm card-hover">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-code-slash text-primary" style="font-size: 2.5rem;"></i>
+                            <h5 class="card-title mt-3">Web Development</h5>
+                            <p class="card-text">Custom web applications built with modern technologies and best practices.</p>
+                            <a href="#" class="btn btn-outline-primary">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 shadow-sm card-hover">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-palette text-primary" style="font-size: 2.5rem;"></i>
+                            <h5 class="card-title mt-3">UI/UX Design</h5>
+                            <p class="card-text">Beautiful, intuitive designs that provide exceptional user experiences.</p>
+                            <a href="#" class="btn btn-outline-primary">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 shadow-sm card-hover">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-graph-up text-primary" style="font-size: 2.5rem;"></i>
+                            <h5 class="card-title mt-3">Digital Marketing</h5>
+                            <p class="card-text">Strategic marketing solutions to grow your business and reach your audience.</p>
+                            <a href="#" class="btn btn-outline-primary">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+     {%include 'shop/inc/footer.html' %}
+    </body>
+    </html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment Options</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    .payment-container {
+      max-width: 600px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .payment-option {
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container payment-container">
+  <h3 class="mb-4 text-center">Choose Your Payment Method</h3>
+  
+  <form>
+    <!-- Payment method options -->
+    <div class="form-check payment-option">
+      <input class="form-check-input" type="radio" name="paymentMethod" id="card" checked>
+      <label class="form-check-label" for="card">Credit / Debit Card</label>
+    </div>
+
+    <div class="form-check payment-option">
+      <input class="form-check-input" type="radio" name="paymentMethod" id="upi">
+      <label class="form-check-label" for="upi">UPI</label>
+    </div>
+
+    <div class="form-check payment-option">
+      <input class="form-check-input" type="radio" name="paymentMethod" id="netbanking">
+      <label class="form-check-label" for="netbanking">Net Banking</label>
+    </div>
+
+    <!-- Card Payment Fields -->
+    <div id="cardFields" class="mt-4">
+      <div class="mb-3">
+        <label class="form-label">Card Number</label>
+        <input type="text" class="form-control" placeholder="xxxx-xxxx-xxxx-xxxx">
+      </div>
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Expiry Date</label>
+          <input type="text" class="form-control" placeholder="MM/YY">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">CVV</label>
+          <input type="password" class="form-control" placeholder="123">
+        </div>
+      </div>
+    </div>
+
+    <!-- UPI Payment Field -->
+    <div id="upiField" class="mt-4 d-none">
+      <div class="mb-3">
+        <label class="form-label">Enter UPI ID</label>
+        <input type="text" class="form-control" placeholder="example@upi">
+      </div>
+    </div>
+
+    <!-- Net Banking Dropdown -->
+    <div id="netbankingField" class="mt-4 d-none">
+      <div class="mb-3">
+        <label class="form-label">Select Your Bank</label>
+        <select class="form-select">
+          <option selected disabled>Select bank</option>
+          <option value="sbi">SBI</option>
+          <option value="hdfc">HDFC Bank</option>
+          <option value="icici">ICICI Bank</option>
+          <option value="axis">Axis Bank</option>
+        </select>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-success w-100 mt-3">Proceed to Pay</button>
+  </form>
+</div>
+
+<script>
+  const cardFields = document.getElementById("cardFields");
+  const upiField = document.getElementById("upiField");
+  const netbankingField = document.getElementById("netbankingField");
+
+  document.querySelectorAll('input[name="paymentMethod"]').forEach((input) => {
+    input.addEventListener("change", () => {
+      cardFields.classList.toggle("d-none", input.id !== "card");
+      upiField.classList.toggle("d-none", input.id !== "upi");
+      netbankingField.classList.toggle("d-none", input.id !== "netbanking");
+    });
+  });
+</script>
+
+</body>
+</html>
