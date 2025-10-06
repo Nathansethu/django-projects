@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .search-container {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        #city-input {
+            flex-grow: 1;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 4px 0 0 4px;
+        }
+        .search-btn {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .weather-info {
+            margin-top: 20px;
+        }
+        .weather-data {
+            display: flex;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .weather-data > div {
+            flex-basis: 50%;
+            margin-bottom: 10px;
+        }
+        .forecast-container {
+            margin-top: 30px;
+        }
+        .forecast-items {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            padding: 10px 0;
+        }
+        .forecast-item {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 15px;
+            min-width: 130px;
+            text-align: center;
+        }
+        .prediction-link {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            text-decoration: none;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Weather App</h1>
+        
+        <div class="search-container">
+            <input type="text" id="city-input" placeholder="Enter a city name">
+            <button class="search-btn" onclick="getWeather()">Search</button>
+        </div>
+        
+        <div class="weather-info" id="weather-info">
+            <h2 id="city-name">Enter a city to see weather data</h2>
+            <div class="weather-data" id="weather-data">
+                <!-- Weather data will be displayed here -->
+            </div>
+        </div>
+        
+        <div class="forecast-container">
+            <h3>5-Day Forecast</h3>
+            <div class="forecast-items" id="forecast-items">
+                <!-- Forecast items will be displayed here -->
+            </div>
+        </div>
+        
+        <a href="/weather/prediction/" class="prediction-link" id="prediction-link">View Advanced Weather Prediction</a>
+    </div>
+    
+    <script>
+        // Function to get weather data from API
+        function getWeather() {
+            const cityInput = document.getElementById('city-input').value;
+            if (!cityInput) {
+                alert('Please enter a city name');
+                return;
+            }
+            
+            // Update the prediction link
+            document.getElementById('prediction-link').href = `/weather/prediction/?city=${cityInput}`;
+            
+            // Fetch weather data
+            fetch(`/weather/api/weather/?city=${cityInput}`)
+                .then(response => response.json())
+                .then(data => {
+                    displayWeather(data);
+                    displayForecast(data.forecast);
+                })
+                .catch(error => {
+                    console.error('Error fetching weather data:', error);
+                    alert('Failed to fetch weather data. Please try again.');
+                });
+        }
+        
+        // Function to display current weather
+        function displayWeather(data) {
+            const weatherData = document.getElementById('weather-data');
+            const cityName = document.getElementById('city-name');
+            
+            cityName.textContent = data.city;
+            
+            weatherData.innerHTML = `
+                <div>
+                    <h4>Temperature</h4>
+                    <p>${data.temperature}°C</p>
+                </div>
+                <div>
+                    <h4>Condition</h4>
+                    <p>${data.description}</p>
+                </div>
+                <div>
+                    <h4>Humidity</h4>
+                    <p>${data.humidity}%</p>
+                </div>
+                <div>
+                    <h4>Wind Speed</h4>
+                    <p>${data.wind_speed} m/s</p>
+                </div>
+            `;
+        }
+        
+        // Function to display forecast
+        function displayForecast(forecast) {
+            const forecastItems = document.getElementById('forecast-items');
+            forecastItems.innerHTML = '';
+            
+            forecast.forEach(day => {
+                const forecastItem = document.createElement('div');
+                forecastItem.className = 'forecast-item';
+                forecastItem.innerHTML = `
+                    <h4>${day.date}</h4>
+                    <p>${day.temperature}°C</p>
+                    <p>${day.description}</p>
+                `;
+                forecastItems.appendChild(forecastItem);
+            });
+        }
+    </script>
+</body>
+</html>

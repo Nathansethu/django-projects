@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        .prediction-container {
+            margin-top: 20px;
+        }
+        .prediction-chart {
+            margin: 30px 0;
+            height: 300px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 20px;
+            position: relative;
+        }
+        .chart-bar {
+            position: absolute;
+            bottom: 40px;
+            width: 60px;
+            background-color: #4CAF50;
+            border-radius: 4px 4px 0 0;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+            transition: height 0.5s;
+        }
+        .chart-bar:nth-child(1) { left: 50px; }
+        .chart-bar:nth-child(2) { left: 130px; }
+        .chart-bar:nth-child(3) { left: 210px; }
+        .chart-bar:nth-child(4) { left: 290px; }
+        .chart-bar:nth-child(5) { left: 370px; }
+        .chart-bar:nth-child(6) { left: 450px; }
+        .chart-bar:nth-child(7) { left: 530px; }
+        
+        .chart-label {
+            position: absolute;
+            bottom: 10px;
+            text-align: center;
+            width: 60px;
+            font-size: 12px;
+        }
+        .chart-label:nth-child(8) { left: 50px; }
+        .chart-label:nth-child(9) { left: 130px; }
+        .chart-label:nth-child(10) { left: 210px; }
+        .chart-label:nth-child(11) { left: 290px; }
+        .chart-label:nth-child(12) { left: 370px; }
+        .chart-label:nth-child(13) { left: 450px; }
+        .chart-label:nth-child(14) { left: 530px; }
+        
+        .prediction-data {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .prediction-item {
+            flex: 1;
+            min-width: 200px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 15px;
+        }
+        .back-link {
+            display: block;
+            margin-top: 20px;
+            color: #4CAF50;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Advanced Weather Prediction for <span id="city-name">{{ city }}</span></h1>
+        
+        <div class="prediction-container">
+            <h2>Temperature Trend (Next 7 Days)</h2>
+            <div class="prediction-chart" id="temperature-chart">
+                <!-- Chart bars will be added dynamically -->
+                <div class="chart-label">Today</div>
+                <div class="chart-label">Day 2</div>
+                <div class="chart-label">Day 3</div>
+                <div class="chart-label">Day 4</div>
+                <div class="chart-label">Day 5</div>
+                <div class="chart-label">Day 6</div>
+                <div class="chart-label">Day 7</div>
+            </div>
+            
+            <h2>Weather Analysis</h2>
+            <div class="prediction-data">
+                <div class="prediction-item">
+                    <h3>Temperature Variance</h3>
+                    <p id="temp-variance">Calculating...</p>
+                </div>
+                <div class="prediction-item">
+                    <h3>Weather Pattern</h3>
+                    <p id="weather-pattern">Analyzing...</p>
+                </div>
+                <div class="prediction-item">
+                    <h3>Recommendation</h3>
+                    <p id="recommendation">Preparing...</p>
+                </div>
+            </div>
+        </div>
+        
+        <a href="/weather/" class="back-link">← Back to Weather Dashboard</a>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const city = urlParams.get('city') || 'Unknown';
+            
+            if (city !== 'Unknown') {
+                document.getElementById('city-name').textContent = city;
+                getPredictionData(city);
+            }
+        });
+        
+        function getPredictionData(city) {
+            // In a real app, you would fetch prediction data from your backend
+            // For this demo, we'll generate some random data
+            
+            // Generate temperature data for 7 days
+            const tempData = [];
+            const baseTemp = 20 + Math.random() * 5;
+            
+            for (let i = 0; i < 7; i++) {
+                const variation = Math.random() * 6 - 3; // -3 to +3
+                tempData.push({
+                    day: i + 1,
+                    temp: baseTemp + variation
+                });
+            }
+            
+            displayTemperatureChart(tempData);
+            analyzeWeatherData(tempData);
+        }
+        
+        function displayTemperatureChart(data) {
+            const chart = document.getElementById('temperature-chart');
+            
+            // Clear existing bars if any
+            const existingBars = chart.querySelectorAll('.chart-bar');
+            existingBars.forEach(bar => bar.remove());
+            
+            // Find min and max temperatures for scaling
+            const temps = data.map(item => item.temp);
+            const minTemp = Math.min(...temps) - 1;
+            const maxTemp = Math.max(...temps) + 1;
+            const range = maxTemp - minTemp;
+            
+            // Add temperature bars
+            data.forEach((item, index) => {
+                const bar = document.createElement('div');
+                bar.className = 'chart-bar';
+                
+                // Calculate height based on temperature (scale to 200px max)
+                const height = ((item.temp - minTemp) / range) * 200;
+                bar.style.height = `${height}px`;
+                bar.innerText = `${item.temp.toFixed(1)}°C`;
+                
+                chart.appendChild(bar);
+            });
+        }
+        
+        function analyzeWeatherData(data) {
+            // Calculate temperature variance
+            const temps = data.map(item => item.temp);
+            const avgTemp = temps.reduce((sum, temp) => sum + temp, 0) / temps.length;
+            const variance = temps.reduce((sum, temp) => sum + Math.pow(temp - avgTemp, 2), 0) / temps.length;
+            
+            document.getElementById('temp-variance').textContent = 
+                `Average: ${avgTemp.toFixed(1)}°C, Variance: ${variance.toFixed(2)}`;
+            
+            // Determine weather pattern
+            let pattern;
+            const trend = temps[temps.length - 1] - temps[0];
+            
+            if (Math.abs(trend) < 1) {
+                pattern = "Stable weather pattern with little change expected";
+            } else if (trend > 0) {
+                pattern = "Warming trend observed with temperatures rising";
+            } else {
+                pattern = "Cooling trend observed with temperatures dropping";
+            }
+            
+            document.getElementById('weather-pattern').textContent = pattern;
+            
+            // Generate recommendation
+            let recommendation;
+            if (avgTemp > 25) {
+                recommendation = "High temperatures expected. Stay hydrated and avoid prolonged sun exposure.";
+            } else if (avgTemp < 10) {
+                recommendation = "Cold temperatures expected. Bundle up and be prepared for potential frost.";
+            } else {
+                recommendation = "Mild temperatures expected. Perfect for outdoor activities with appropriate clothing.";
+            }
+            
+            document.getElementById('recommendation').textContent = recommendation;
+        }
+    </script>
+</body>
+</html>
